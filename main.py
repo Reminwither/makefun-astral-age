@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make.fun entry point: publish the keyframe sheet as entry.png."""
+"""Copy the keyframe sheet next to this file to the output entry.png and print that path."""
 
 import os
 import shutil
@@ -10,7 +10,9 @@ DEST = os.path.join(OUT_DIR, "entry.png")
 
 
 def main():
-    os.makedirs(OUT_DIR, exist_ok=True)
+    parent = os.path.dirname(DEST)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     shutil.copyfile(os.path.join(HERE, "keyframes.jpg"), DEST)
     print(DEST)
 
